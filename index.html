@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>90-Day Study Timetable</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="title-row">
+        <h1>
+          90-Day Backend & Cloud Roadmap
+          <span class="badge">Java · Spring Boot · AWS · DSA</span>
+        </h1>
+
+        <!-- Theme toggle -->
+        <button id="themeToggle" class="theme-toggle">🌙</button>
+      </div>
+      <p class="subtitle">
+        Plan and track your focused 90-day journey toward backend & cloud mastery.
+      </p>
+    </header>
+
+    <main class="layout">
+      <!-- LEFT: Daily schedule + controls -->
+      <section class="card" id="scheduleCard">
+        <div class="card-header">
+          <div>
+            <div class="card-title">
+              <span class="card-title-dot"></span>
+              Daily Deep-Work Schedule
+            </div>
+            <p class="card-subtitle">
+              Click any day from the plan to load its personalised schedule here.
+            </p>
+          </div>
+        </div>
+
+        <div id="scheduleGrid" class="schedule-grid">
+          <p class="placeholder-text">Select a day on the right to see what to study.</p>
+        </div>
+
+        <hr
+          style="
+            border: none;
+            border-top: 1px dashed rgba(75, 85, 99, 0.7);
+            margin: 14px 0 10px;
+          "
+        />
+
+        <div class="card-header" style="margin-bottom: 8px">
+          <div>
+            <div class="card-title">
+              <span class="card-title-dot" style="background: #38bdf8"></span>
+              Timetable Controls
+            </div>
+            <p class="card-subtitle">
+              Pick your start date and switch weeks to navigate the 90 days.
+            </p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="control-group">
+            <label for="startDate">Day 1 start date</label>
+            <input type="date" id="startDate" />
+          </div>
+          <div class="control-group">
+            <label for="weekSelect">View week</label>
+            <select id="weekSelect"></select>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span>
+            <span class="legend-dot"></span>
+            Week focus changes across the roadmap
+          </span>
+          <span>Use week selector to jump quickly</span>
+        </div>
+
+        <p class="no-date-hint">
+          Tip: Once you set your start date, all days will show real calendar dates.
+        </p>
+      </section>
+
+      <!-- RIGHT: 90-day plan, progress & days -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">
+              <span class="card-title-dot" style="background: #a855f7"></span>
+              90-Day Plan
+            </div>
+            <p class="card-subtitle" id="weekSummary">
+              Loading personalised plan…
+            </p>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+          <div class="progress-label">
+            Overall progress: <span id="progressPercent">0%</span>
+          </div>
+
+          <div class="progress-bar-bg">
+            <div id="progressBar" class="progress-bar-fill"></div>
+          </div>
+        </div>
+
+        <div id="daysContainer" class="days-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
